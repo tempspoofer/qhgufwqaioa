@@ -59,5 +59,5 @@ const USERNAMES = [
   { platform: "tiktok", user: "node.js", category: "special", price: 5000, url: "" },
   { platform: "instagram", user: "ltcthief", category: "special", price: 400, url: "" },
   { platform: "discord", user: "mn7", category: "3c", price: 350, url: "" },
-  { platform: "x", user: "Sweepkii", category: "special", price: 2000, url: "" }
+  { platform: "x", user: "sweepkii", category: "special", price: 2000, url: "" }
 ];
