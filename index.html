@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marketplace — Fracture's Market</title>
+<meta name="description" content="Rare usernames across every platform, in one place.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div class="noise" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+
+<header class="snav">
+  <div class="snav__in">
+    <a class="snav__brand" href="index.html" aria-label="Fracture's Market Place">
+      <span class="snav__logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2" fill="currentColor" fill-opacity=".28"></rect><rect x="13.5" y="3.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.9"></rect><rect x="3.5" y="13.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.9"></rect><rect x="13.5" y="13.5" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.9"></rect></svg>
+        <img class="snav__logo-img" src="image.png" alt="" onerror="this.remove()">
+      </span>
+      <span class="snav__name">Fracture's Market</span> <!-- Market Place -->
+    </a>
+    <nav class="snav__links" aria-label="Main">
+      <a class="snav__link is-active" href="index.html" aria-current="page">
+        <svg class="snav__ico" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="2" fill="currentColor" fill-opacity=".22"></rect><rect x="13.5" y="3.5" width="7" height="7" rx="2"></rect><rect x="3.5" y="13.5" width="7" height="7" rx="2"></rect><rect x="13.5" y="13.5" width="7" height="7" rx="2" fill="currentColor" fill-opacity=".22"></rect></g></svg>
+        <span>Marketplace</span>
+      </a>
+    </nav>
+    <div class="snav__end">
+      <button type="button" class="snav__btn" id="themeToggle" aria-label="Switch to light mode" title="Switch to light mode">
+        <i class="fa-solid fa-sun" aria-hidden="true"></i>
+      </button>
+      <a class="snav__tg" id="tgBtn" href="#" target="_blank" rel="noopener" aria-label="Telegram">
+        <span class="snav__tg-ico" aria-hidden="true"><i class="fa-brands fa-telegram"></i></span>
+        <span class="snav__tg-txt">Telegram</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero__panel">
+        <nav class="crumb" aria-label="Breadcrumb">
+          <a class="crumb__link" href="index.html">Marketplace</a>
+          <i class="fa-solid fa-chevron-right crumb__sep" aria-hidden="true"></i>
+          <span class="crumb__now" aria-current="page">All</span>
+        </nav>
+
+        <div class="hero__top">
+          <div class="hero__head">
+            <p class="eyebrow">Fracture's Market Place</p>
+            <h1 class="hero__title">Find your next <span class="hero__dot">username.</span></h1>
+            <p class="hero__sub">Rare usernames across every platform, in one place.</p>
+          </div>
+          <span class="live">
+            <span class="live__dot" aria-hidden="true"></span>
+            <b id="liveCount">0</b> handles available now
+          </span>
+        </div>
+
+        <form class="search" id="searchForm" role="search">
+          <i class="fa-solid fa-magnifying-glass search__ico" aria-hidden="true"></i>
+          <label class="sr-only" for="searchInput">Search term</label>
+          <input class="search__input" type="search" id="searchInput" name="q" placeholder="Search usernames or platforms... e.g. tiktok" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64">
+          <kbd class="search__kbd" aria-hidden="true">/</kbd>
+          <button type="submit" class="search__btn">
+            <span>Search</span>
+          </button>
+        </form>
+
+        <div class="tabs" id="platformTabs" role="tablist" aria-label="Platforms">
+          <button type="button" class="tab is-active" role="tab" aria-selected="true" data-platform="all">
+            <i class="fa-solid fa-table-cells-large" aria-hidden="true"></i> All <span class="tab__n" data-count="all">0</span>
+          </button>
+          <button type="button" class="tab" role="tab" aria-selected="false" data-platform="instagram">
+            <i class="fa-brands fa-instagram" aria-hidden="true"></i> Instagram <span class="tab__n" data-count="instagram">0</span>
+          </button>
+          <button type="button" class="tab" role="tab" aria-selected="false" data-platform="tiktok">
+            <i class="fa-brands fa-tiktok" aria-hidden="true"></i> TikTok <span class="tab__n" data-count="tiktok">0</span>
+          </button>
+          <button type="button" class="tab" role="tab" aria-selected="false" data-platform="x">
+            <i class="fa-brands fa-x-twitter" aria-hidden="true"></i> Twitter / X <span class="tab__n" data-count="x">0</span>
+          </button>
+          <button type="button" class="tab" role="tab" aria-selected="false" data-platform="discord">
+            <i class="fa-brands fa-discord" aria-hidden="true"></i> Discord <span class="tab__n" data-count="discord">0</span>
+          </button>
+          <button type="button" class="tab" role="tab" aria-selected="false" data-platform="snapchat">
+            <i class="fa-brands fa-snapchat" aria-hidden="true"></i> Snapchat <span class="tab__n" data-count="snapchat">0</span>
+          </button>
+        </div>
+
+        <button type="button" class="mobile-filter" id="mobileFilterBtn">
+          <i class="fa-solid fa-bars-staggered" aria-hidden="true"></i> Filters
+          <span class="mobile-filter__badge" id="filterBadge" hidden>0</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Body -->
+  <div class="wrap body">
+    <aside class="filters" id="filterSidebar" aria-label="Filters">
+      <div class="sheet-grab" aria-hidden="true"></div>
+      <div class="filters__mobile-head">
+        <span>Filters</span>
+        <button type="button" class="icon-btn" id="mobileFilterClose" aria-label="Close filters">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="filters__head">
+        <h2 class="filters__title">Filters <span class="filters__n" id="activeCount" hidden>0</span></h2>
+        <button type="button" class="filters__clear" id="clearAll" disabled>Clear all</button>
+      </div>
+
+      <section class="fsec">
+        <div class="fsec__head"><span class="fsec__title">Length</span><span class="fsec__val" id="lengthVal">Any</span></div>
+        <div class="seg" id="lengthSeg" role="group" aria-label="Length">
+          <button type="button" class="seg__opt is-on" data-len="any">Any</button>
+          <button type="button" class="seg__opt" data-len="3">3</button>
+          <button type="button" class="seg__opt" data-len="4">4</button>
+        </div>
+      </section>
+
+      <section class="fsec">
+        <div class="fsec__head"><span class="fsec__title">Type</span><span class="fsec__val" id="typeVal">Any</span></div>
+        <div class="fopts" id="typeOpts" role="group" aria-label="Type">
+          <button type="button" class="fopt is-on" data-type="any"><span class="fopt__label">Any</span><span class="fopt__n"></span></button>
+          <button type="button" class="fopt" data-type="mix"><span class="fopt__label">Mix</span><span class="fopt__mono">a1b</span><span class="fopt__n" data-n="mix"></span></button>
+          <button type="button" class="fopt" data-type="letters"><span class="fopt__label">Letters</span><span class="fopt__mono">abc</span><span class="fopt__n" data-n="letters"></span></button>
+          <button type="button" class="fopt" data-type="numbers"><span class="fopt__label">Numbers</span><span class="fopt__mono">123</span><span class="fopt__n" data-n="numbers"></span></button>
+          <button type="button" class="fopt" data-type="semi"><span class="fopt__label">Semi</span><span class="fopt__mono">a.b</span><span class="fopt__n" data-n="semi"></span></button>
+          <button type="button" class="fopt" data-type="repeated"><span class="fopt__label">Repeated</span><span class="fopt__mono">aa1</span><span class="fopt__n" data-n="repeated"></span></button>
+        </div>
+      </section>
+
+      <section class="fsec">
+        <div class="fsec__head"><span class="fsec__title">Price Sort</span><span class="fsec__val" id="sortVal">Featured</span></div>
+        <div class="fopts" id="sortOpts" role="group" aria-label="Price sort">
+          <button type="button" class="fopt is-on" data-sort="featured"><span class="fopt__label">Featured</span><span class="fopt__n"></span></button>
+          <button type="button" class="fopt" data-sort="low"><span class="fopt__label">Lowest</span><span class="fopt__n"></span></button>
+          <button type="button" class="fopt" data-sort="high"><span class="fopt__label">Highest</span><span class="fopt__n"></span></button>
+        </div>
+      </section>
+
+      <section class="fsec">
+        <div class="fsec__head"><span class="fsec__title">Price Range</span><span class="fsec__val" id="rangeVal">Any</span></div>
+        <div class="range">
+          <label class="range__field"><span>From $</span><input type="number" id="minPrice" min="0" step="50" inputmode="numeric" placeholder="0"></label>
+          <span class="range__dash" aria-hidden="true">—</span>
+          <label class="range__field"><span>To $</span><input type="number" id="maxPrice" min="0" step="50" inputmode="numeric" placeholder="Any"></label>
+        </div>
+        <div class="presets" id="pricePresets">
+          <button type="button" class="preset" data-min="0" data-max="100">$0–100</button>
+          <button type="button" class="preset" data-min="100" data-max="250">$100–250</button>
+          <button type="button" class="preset" data-min="250" data-max="500">$250–500</button>
+          <button type="button" class="preset" data-min="500" data-max="">$500+</button>
+        </div>
+      </section>
+
+      <section class="fsec">
+        <div class="fsec__head"><span class="fsec__title">Category</span><span class="fsec__val" id="categoryVal">All</span></div>
+
+        <p class="fsec__group">3-Character Pack</p>
+        <div class="cats" data-group="3">
+          <label class="cat"><input type="checkbox" data-catgroup="3"><span class="cat__box" aria-hidden="true"></span><span class="cat__label">All types</span><span class="cat__n" data-group-n="3">0</span></label>
+          <label class="cat cat--sub"><input type="checkbox" data-cat="3c"><span class="cat__box" aria-hidden="true"></span><span class="cat__label">3-Character Mix (3C)</span><span class="cat__n" data-cat-n="3c">0</span></label>
+          <label class="cat cat--sub"><input type="checkbox" data-cat="3l"><span class="cat__box" aria-hidden="true"></span><span class="cat__label">3-Letter (3L)</span><span class="cat__n" data-cat-n="3l">0</span></label>
+          <label class="cat cat--sub"><input type="checkbox" data-cat="3cr"><span class="cat__box" aria-hidden="true"></span><span class="cat__label">3C Repeated</span><span class="cat__n" data-cat-n="3cr">0</span></label>
+          <label class="cat cat--sub"><input type="checkbox" data-cat="3n"><span class="cat__box" aria-hidden="true"></span><span class="cat__label">3-Number (3N)</span><span class="cat__n" data-cat-n="3n">0</span></label>
+          <label class="cat cat--sub"><input type="checkbox" data-cat="3cs"><span class="cat__box" aria-hidden="true"></span><span class="cat__label">3C Semi</span><span class="cat__n" data-cat-n="3cs">0</span></label>
+        </div>
+
+        <p class="fsec__group">4-Character Pack</p>
+        <div class="cats" data-group="4">
+          <label class="cat"><input type="checkbox" data-catgroup="4"><span class="cat__box" aria-hidden="true"></span><span class="cat__label">All types</span><span class="cat__n" data-group-n="4">0</span></label>
+          <label class="cat cat--sub"><input type="checkbox" data-cat="4c"><span class="cat__box" aria-hidden="true"></span><span class="cat__label">4-Character Mix (4C)</span><span class="cat__n" data-cat-n="4c">0</span></label>
+          <label class="cat cat--sub"><input type="checkbox" data-cat="4l"><span class="cat__box" aria-hidden="true"></span><span class="cat__label">4-Letter (4L)</span><span class="cat__n" data-cat-n="4l">0</span></label>
+          <label class="cat cat--sub"><input type="checkbox" data-cat="4cr"><span class="cat__box" aria-hidden="true"></span><span class="cat__label">4C Repeated</span><span class="cat__n" data-cat-n="4cr">0</span></label>
+          <label class="cat cat--sub"><input type="checkbox" data-cat="4n"><span class="cat__box" aria-hidden="true"></span><span class="cat__label">4-Number (4N)</span><span class="cat__n" data-cat-n="4n">0</span></label>
+          <label class="cat cat--sub"><input type="checkbox" data-cat="4cs"><span class="cat__box" aria-hidden="true"></span><span class="cat__label">4C Semi</span><span class="cat__n" data-cat-n="4cs">0</span></label>
+        </div>
+
+        <p class="fsec__group">Special Handles</p>
+        <div class="cats">
+          <label class="cat"><input type="checkbox" data-cat="special"><span class="cat__box" aria-hidden="true"></span><span class="cat__label">Special Handles</span><span class="cat__n" data-cat-n="special">0</span></label>
+        </div>
+      </section>
+
+      <!-- <p class="filters__note">Every character counts, dots and underscores too.</p> -->
+
+      <button type="button" class="filters__apply" id="applyFilters">Show results</button>
+    </aside>
+
+    <div class="results">
+      <div class="bar">
+        <div class="bar__head">
+          <span class="bar__n" id="resultCount">0</span> <span class="bar__label">results</span>
+          <p class="bar__sub" id="resultSub">All platforms · All usernames</p>
+        </div>
+        <div class="bar__end">
+          <div class="sort" id="sortMenu">
+            <button type="button" class="sort__btn" id="sortBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="sortMenuList">
+              <span id="sortBtnLabel">Featured</span>
+              <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+            </button>
+            <div class="sort__menu" id="sortMenuList" role="menu" aria-label="Sort results" hidden>
+              <button type="button" class="sort__opt is-on" role="menuitemradio" aria-checked="true" data-sort="featured"><span>Featured</span><i class="fa-solid fa-check" aria-hidden="true"></i></button>
+              <button type="button" class="sort__opt" role="menuitemradio" aria-checked="false" data-sort="low"><span>Lowest price</span><i class="fa-solid fa-check" aria-hidden="true"></i></button>
+              <button type="button" class="sort__opt" role="menuitemradio" aria-checked="false" data-sort="high"><span>Highest price</span><i class="fa-solid fa-check" aria-hidden="true"></i></button>
+            </div>
+          </div>
+          <div class="viewtoggle" role="group" aria-label="View">
+            <button type="button" class="viewtoggle__btn is-on" data-view="grid" aria-pressed="true" aria-label="Grid view"><i class="fa-solid fa-grip" aria-hidden="true"></i></button>
+            <button type="button" class="viewtoggle__btn" data-view="list" aria-pressed="false" aria-label="List view"><i class="fa-solid fa-list" aria-hidden="true"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid" id="productGrid"></div>
+
+      <div class="empty" id="emptyState" hidden>
+        <i class="fa-regular fa-inbox" aria-hidden="true"></i>
+        <h3>No results found</h3>
+        <p>Try adjusting your filters.</p>
+        <button type="button" class="empty__btn" id="emptyReset">Clear filters</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <span>Fracture's Market Place</span>
+    <span class="foot__dot" aria-hidden="true">·</span>
+    <span>Every character counts.</span>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay" hidden></div>
+
+<script src="assets/usernames.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
