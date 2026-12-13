@@ -31,7 +31,7 @@ const USERNAMES = [
 
   // ---- 4-Character Pack ----
   { platform: "instagram",    user: "pedv", category: "4l",  price: 100, url: "" }, // 4-Letter
-  { platform: "instagram",         user: "thdi", category: "4l",  price: 90, url: "" }, // 4-Character Mix
+  //{ platform: "instagram",         user: "sold", category: "4l",  price: 90, url: "" }, // 4-Character Mix
   //{ platform: "x",         user: "a.bc", category: "4cs", price: 900,  url: "" }, // 4C Semi
   //{ platform: "discord",   user: "aabb", category: "4cr", price: 650,  url: "" }, // 4C Repeated
   //{ platform: "snapchat",  user: "1234", category: "4n",  price: 1100, url: "" }, // 4-Number
@@ -49,6 +49,9 @@ const USERNAMES = [
   { platform: "tiktok",         user: "jh92", category: "4c", price: 8,  url: "" },
   { platform: "tiktok",         user: "nsm4", category: "4c", price: 8,  url: "" },
   { platform: "tiktok",         user: "yx48", category: "4c", price: 8,  url: "" },
+   
+  { platform: "tiktok",         user: "wdi", category: "3c", price: 180,  url: "" },
+   
 
   // ---- Special Handles ----
   { platform: "tiktok", user: "employed", category: "special", price: 250, url: "" },
